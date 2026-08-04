@@ -514,6 +514,17 @@ jobs:
       - name: TypeScript (legacy deep imports / manual types)
         shell: bash
         run: yarn test-typescript-legacy
+      - name: clang-format (C/C++/Obj-C)
+        shell: bash
+        run: yarn run clang-format-check
+      - name: Set up JDK 17
+        uses: actions/setup-java@v5
+        with:
+          java-version: '17'
+          distribution: 'zulu'
+      - name: ktfmt (Kotlin)
+        shell: bash
+        run: yarn run lint-kotlin-check
 
   test_js:
     runs-on: ubuntu-latest

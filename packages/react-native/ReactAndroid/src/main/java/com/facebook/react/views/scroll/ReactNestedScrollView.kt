@@ -8,11 +8,9 @@
  */
 
 /**
- * THIS FILE IS GENERATED - DO NOT EDIT DIRECTLY
- * Source: ReactScrollView.kt
- * Run: node generate-nested-scroll-view.js
+ * THIS FILE IS GENERATED - DO NOT EDIT DIRECTLY Source: ReactScrollView.kt Run: node
+ * generate-nested-scroll-view.js
  */
-
 package com.facebook.react.views.scroll
 
 import android.animation.ObjectAnimator
@@ -30,8 +28,8 @@ import android.view.View
 import android.view.ViewGroup
 import android.view.accessibility.AccessibilityNodeInfo
 import android.widget.OverScroller
-import androidx.core.widget.NestedScrollView
 import androidx.core.view.ViewCompat
+import androidx.core.widget.NestedScrollView
 import com.facebook.common.logging.FLog
 import com.facebook.react.R
 import com.facebook.react.bridge.ReadableMap
@@ -75,8 +73,8 @@ import kotlin.math.round
 import kotlin.math.sign
 
 /**
- * A simple subclass of NestedScrollView that doesn't dispatch measure and layout to its children and has
- * a scroll listener to send scroll events to JS.
+ * A simple subclass of NestedScrollView that doesn't dispatch measure and layout to its children
+ * and has a scroll listener to send scroll events to JS.
  *
  * ReactNestedScrollView only supports vertical scrolling. For horizontal scrolling, use
  * [ReactHorizontalScrollView].
@@ -478,11 +476,11 @@ constructor(context: Context, private val fpsListener: FpsListener? = null) :
   }
 
   /**
-   * Since ReactNestedScrollView handles layout changes on JS side, it does not call super.onLayout due to
-   * which mIsLayoutDirty flag in NestedScrollView remains true and prevents scrolling to child when
-   * requestChildFocus is called. Overriding this method and scrolling to child without checking any
-   * layout dirty flag. This will fix focus navigation issue for KeyEvents which are not handled by
-   * NestedScrollView, for example: KEYCODE_TAB.
+   * Since ReactNestedScrollView handles layout changes on JS side, it does not call super.onLayout
+   * due to which mIsLayoutDirty flag in NestedScrollView remains true and prevents scrolling to
+   * child when requestChildFocus is called. Overriding this method and scrolling to child without
+   * checking any layout dirty flag. This will fix focus navigation issue for KeyEvents which are
+   * not handled by NestedScrollView, for example: KEYCODE_TAB.
    */
   override fun requestChildFocus(child: View, focused: View?) {
     if (focused != null && scrollsChildToFocus) {
@@ -492,9 +490,9 @@ constructor(context: Context, private val fpsListener: FpsListener? = null) :
   }
 
   /**
-   * In rare cases where an app overrides the built-in ReactNestedScrollView by overriding it, and also
-   * needs to customize scroll into view on focus behaviors, this protected method can be used to
-   * unblocks such customization.
+   * In rare cases where an app overrides the built-in ReactNestedScrollView by overriding it, and
+   * also needs to customize scroll into view on focus behaviors, this protected method can be used
+   * to unblocks such customization.
    */
   protected open fun requestChildFocusWithoutScroll(child: View, focused: View?) {
     super.requestChildFocus(child, focused)
@@ -1261,13 +1259,13 @@ constructor(context: Context, private val fpsListener: FpsListener? = null) :
    * of the NestedScrollView. Whether or not the navbar is obscuring the React Native surface is
    * determined outside of React Native.
    *
-   * Note: all NestedScrollViews and HorizontalScrollViews in React have exactly one child: the "content"
-   * View (see NestedScrollView.js). That View is non-collapsable so it will never be View-flattened away.
-   * However, it is possible to pass custom styles into that View.
+   * Note: all NestedScrollViews and HorizontalScrollViews in React have exactly one child: the
+   * "content" View (see NestedScrollView.js). That View is non-collapsable so it will never be
+   * View-flattened away. However, it is possible to pass custom styles into that View.
    *
-   * If you are using this feature it is assumed that you have full control over this NestedScrollView and
-   * that you are **not** overriding the NestedScrollView content view to pass in a `translateY` style.
-   * `translateY` must never be set from ReactJS while using this feature!
+   * If you are using this feature it is assumed that you have full control over this
+   * NestedScrollView and that you are **not** overriding the NestedScrollView content view to pass
+   * in a `translateY` style. `translateY` must never be set from ReactJS while using this feature!
    */
   public open fun setScrollAwayPaddingEnabledUnstable(topPadding: Int, bottomPadding: Int) {
     setScrollAwayPaddingEnabledUnstable(topPadding, bottomPadding, true)

@@ -8,11 +8,9 @@
  */
 
 /**
- * THIS FILE IS GENERATED - DO NOT EDIT DIRECTLY
- * Source: ReactScrollViewManager.kt
- * Run: node generate-nested-scroll-view.js
+ * THIS FILE IS GENERATED - DO NOT EDIT DIRECTLY Source: ReactScrollViewManager.kt Run: node
+ * generate-nested-scroll-view.js
  */
-
 package com.facebook.react.views.scroll
 
 import android.graphics.Color
@@ -108,7 +106,10 @@ constructor(private val fpsListener: FpsListener? = null) :
   }
 
   @ReactProp(name = "disableIntervalMomentum")
-  public fun setDisableIntervalMomentum(view: ReactNestedScrollView, disableIntervalMomentum: Boolean) {
+  public fun setDisableIntervalMomentum(
+      view: ReactNestedScrollView,
+      disableIntervalMomentum: Boolean,
+  ) {
     view.setDisableIntervalMomentum(disableIntervalMomentum)
   }
 
@@ -221,7 +222,11 @@ constructor(private val fpsListener: FpsListener? = null) :
           "ReceiveCommand with an int commandId param is deprecated. Use the overload where commandId is a string.",
       ReplaceWith("receiveCommand(scrollView, commandId, args)"),
   )
-  override fun receiveCommand(scrollView: ReactNestedScrollView, commandId: Int, args: ReadableArray?) {
+  override fun receiveCommand(
+      scrollView: ReactNestedScrollView,
+      commandId: Int,
+      args: ReadableArray?,
+  ) {
     receiveCommand(this, scrollView, commandId, args)
   }
 
@@ -450,15 +455,17 @@ constructor(private val fpsListener: FpsListener? = null) :
   public companion object {
     public const val REACT_CLASS: String = "RCTScrollView"
 
-    public fun createExportedCustomDirectEventTypeConstants(): Map<String, Any> = mapOf(
-        getJSEventName(ScrollEventType.SCROLL) to mapOf("registrationName" to "onScroll"),
-        getJSEventName(ScrollEventType.BEGIN_DRAG) to
-            mapOf("registrationName" to "onScrollBeginDrag"),
-        getJSEventName(ScrollEventType.END_DRAG) to mapOf("registrationName" to "onScrollEndDrag"),
-        getJSEventName(ScrollEventType.MOMENTUM_BEGIN) to
-            mapOf("registrationName" to "onMomentumScrollBegin"),
-        getJSEventName(ScrollEventType.MOMENTUM_END) to
-            mapOf("registrationName" to "onMomentumScrollEnd"),
-    )
+    public fun createExportedCustomDirectEventTypeConstants(): Map<String, Any> =
+        mapOf(
+            getJSEventName(ScrollEventType.SCROLL) to mapOf("registrationName" to "onScroll"),
+            getJSEventName(ScrollEventType.BEGIN_DRAG) to
+                mapOf("registrationName" to "onScrollBeginDrag"),
+            getJSEventName(ScrollEventType.END_DRAG) to
+                mapOf("registrationName" to "onScrollEndDrag"),
+            getJSEventName(ScrollEventType.MOMENTUM_BEGIN) to
+                mapOf("registrationName" to "onMomentumScrollBegin"),
+            getJSEventName(ScrollEventType.MOMENTUM_END) to
+                mapOf("registrationName" to "onMomentumScrollEnd"),
+        )
   }
 }
